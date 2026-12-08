@@ -1,6 +1,7 @@
 from schemadiff.changes.input import (
     InputFieldAdded,
     InputFieldRemoved,
+    InputFieldDeprecationReasonChanged,
     InputFieldDescriptionChanged,
     InputFieldDefaultChanged,
     InputFieldTypeChanged,
@@ -35,5 +36,7 @@ class InputObjectType:
                 changes.append(InputFieldDescriptionChanged(self.type, type_name, new, old))
             if old.default_value != new.default_value:
                 changes.append(InputFieldDefaultChanged(self.type, type_name, new, old))
+            if old.deprecation_reason != new.deprecation_reason:
+                changes.append(InputFieldDeprecationReasonChanged(self.type, type_name, new, old))
 
         return changes
