@@ -231,6 +231,26 @@ def test_input_field_added_field():
     )
 
 
+def test_input_field_deprecation_reason_changed():
+    a = schema("""
+    input Params {
+        love: Int
+    }
+    """)
+    b = schema("""
+    input Params {
+        love: Int @deprecated(reason: "Use something else")
+    }
+    """)
+    diff = Schema(a, b).diff()
+    assert diff and len(diff) == 1
+    assert diff[0].message == (
+        "Deprecation reason on input field `Params.love` changed from `None` to `Use something else`"
+    )
+    assert diff[0].path == 'Params.love'
+    assert diff[0].criticality == Criticality.safe()
+
+
 def test_add_non_null_input_field():
     a = schema("""
     input Recipe {

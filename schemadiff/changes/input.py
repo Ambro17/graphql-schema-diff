@@ -97,6 +97,29 @@ class InputFieldDefaultChanged(Change):
         return f"{self.input_.name}.{self.name}"
 
 
+class InputFieldDeprecationReasonChanged(Change):
+
+    criticality = Criticality.safe()
+
+    def __init__(self, input_, name, new_field, old_field):
+        self.input_ = input_
+        self.name = name
+        self.new_field = new_field
+        self.old_field = old_field
+
+    @property
+    def message(self):
+        return (
+            f"Deprecation reason on input field `{self.input_.name}.{self.name}` "
+            f"changed from `{self.old_field.deprecation_reason}` "
+            f"to `{self.new_field.deprecation_reason}`"
+        )
+
+    @property
+    def path(self):
+        return f"{self.input_.name}.{self.name}"
+
+
 class InputFieldTypeChanged(Change):
     def __init__(self, input_, name, new_field, old_field):
         self.criticality = (
